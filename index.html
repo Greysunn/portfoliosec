@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onomo Bidias Gabriel — Ingénieur Cybersécurité & Sécurité Réseaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #070b12;
+    --bg-1: #0c121c;
+    --bg-2: #111a27;
+    --line: #1c2635;
+    --line-soft: #151d2a;
+    --text: #eaf0f7;
+    --text-dim: #8fa0b5;
+    --text-dimmer: #5c6c80;
+    --accent: #46e0c4;
+    --accent-soft: rgba(70,224,196,.12);
+    --accent-2: #ffb454;
+    --accent-2-soft: rgba(255,180,84,.12);
+    --radius: 14px;
+    --maxw: 1180px;
+    --serif: 'Space Grotesk', sans-serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.045) 1px, transparent 0);
+    background-size: 34px 34px;
+    pointer-events:none;
+    z-index:0;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative; z-index:1;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--accent); color:#04140f;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent);
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-family:var(--serif); font-size:clamp(28px,3.4vw,40px); font-weight:600; letter-spacing:-.01em; margin-top:12px;}
+  .section-head h2 span{color:var(--accent);}
+  .section-head p{color:var(--text-dim); margin-top:14px; font-size:15.5px; max-width:520px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,11,18,.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{max-width:var(--maxw); margin:0 auto; padding:16px 32px;
+    display:flex; align-items:center; justify-content:space-between;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:14px; color:var(--text);}
+  .logo .mark{
+    width:34px; height:34px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(155deg,var(--bg-2),var(--bg-1));
+    border:1px solid var(--line);
+    color:var(--accent);
+  }
+  .nav-links{display:flex; align-items:center; gap:30px; font-size:14px; color:var(--text-dim);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    display:flex; align-items:center; gap:12px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--sans); font-size:14px; font-weight:600;
+    padding:11px 20px; border-radius:9px;
+    border:1px solid transparent;
+    cursor:pointer; transition:transform .15s ease, border-color .2s, background .2s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent); color:#04140f;}
+  .btn-primary:hover{background:#5cf0d5;}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:9px 16px; font-size:13px;}
+  .icon{width:15px; height:15px; flex-shrink:0;}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line); border-radius:8px; width:38px; height:38px; color:var(--text); align-items:center; justify-content:center;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 96px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;}
+  .hero h1{
+    font-family:var(--serif); font-weight:600; letter-spacing:-.02em;
+    font-size:clamp(40px,5.4vw,60px); line-height:1.04; margin:18px 0 20px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero .role{font-family:var(--mono); font-size:16px; color:var(--text-dim); margin-bottom:16px;}
+  .hero .role b{color:var(--text); font-weight:600;}
+  .hero p.desc{color:var(--text-dim); font-size:16px; max-width:520px; margin-bottom:32px;}
+  .hero-actions{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+
+  .stat-row{display:flex; gap:28px; flex-wrap:wrap;}
+  .stat{border-left:2px solid var(--line); padding-left:14px;}
+  .stat b{display:block; font-family:var(--serif); font-size:24px; color:var(--text);}
+  .stat span{font-size:12.5px; color:var(--text-dimmer); font-family:var(--mono);}
+
+  /* Terminal signature element */
+  .terminal{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.7);
+    position:relative;
+  }
+  .terminal::after{
+    content:"";
+    position:absolute; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent);
+    top:0; opacity:.8;
+    animation:scan 3.4s linear infinite;
+  }
+  @keyframes scan{ 0%{transform:translateY(0);} 100%{transform:translateY(280px);} }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; border-bottom:1px solid var(--line);
+    background:var(--bg-2);
+  }
+  .terminal-bar .tb-dot{width:10px; height:10px; border-radius:50%; background:var(--line);}
+  .terminal-bar .tb-dot:nth-child(1){background:#ff6159;}
+  .terminal-bar .tb-dot:nth-child(2){background:#ffbd2e;}
+  .terminal-bar .tb-dot:nth-child(3){background:#27c93f;}
+  .terminal-bar .tb-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-dimmer);}
+  .terminal-body{
+    padding:22px 20px; font-family:var(--mono); font-size:13.2px; color:var(--text-dim);
+    min-height:300px;
+  }
+  .terminal-body .ln{margin-bottom:7px; white-space:pre-wrap; opacity:0;}
+  .terminal-body .prompt{color:var(--accent-2);}
+  .terminal-body .ok{color:var(--accent);}
+  .terminal-body .muted{color:var(--text-dimmer);}
+  .cursor{display:inline-block; width:7px; height:14px; background:var(--accent); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{ 50%{opacity:0;} }
+
+  /* ---------- STACK / ARSENAL ---------- */
+  .stack{padding:70px 0;}
+  .stack-group{margin-bottom:22px;}
+  .stack-group .g-label{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--text-dimmer); margin-bottom:12px; display:block;
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    display:inline-flex; align-items:center; gap:7px;
+    border:1px solid var(--line); border-radius:8px;
+    padding:9px 14px; font-size:13.5px; color:var(--text-dim);
+    background:var(--bg-1);
+    transition:border-color .2s, color .2s, transform .15s;
+  }
+  .pill:hover{border-color:var(--accent); color:var(--text); transform:translateY(-2px);}
+
+  /* ---------- CARDS (beyond) ---------- */
+  .beyond{padding:70px 0;}
+  .card-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .card{
+    background:var(--bg-1); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .card .c-icon{
+    width:42px; height:42px; border-radius:10px; background:var(--accent-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--accent); margin-bottom:18px;
+  }
+  .card h3{font-family:var(--serif); font-size:18px; font-weight:600; margin-bottom:10px;}
+  .card p{color:var(--text-dim); font-size:14.5px;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp{padding:70px 0;}
+  .timeline{border-left:1px solid var(--line); margin-left:8px;}
+  .t-item{position:relative; padding:0 0 40px 32px;}
+  .t-item:last-child{padding-bottom:4px;}
+  .t-item::before{
+    content:""; position:absolute; left:-6px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .t-item .t-date{font-family:var(--mono); font-size:12px; color:var(--accent-2); letter-spacing:.03em;}
+  .t-item h3{font-family:var(--serif); font-size:19px; font-weight:600; margin:6px 0 4px;}
+  .t-item .t-org{color:var(--text-dim); font-size:14px; margin-bottom:10px;}
+  .t-item ul{display:flex; flex-direction:column; gap:6px;}
+  .t-item li{color:var(--text-dim); font-size:14.5px; padding-left:16px; position:relative;}
+  .t-item li::before{content:"→"; position:absolute; left:0; color:var(--accent);}
+
+  .formation{margin-top:44px; padding-top:36px; border-top:1px solid var(--line-soft);}
+  .formation .g-label{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:18px; display:block;}
+  .f-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .f-item{border:1px solid var(--line); border-radius:12px; padding:18px; background:var(--bg-1);}
+  .f-item .f-date{font-family:var(--mono); font-size:11.5px; color:var(--text-dimmer);}
+  .f-item h4{font-family:var(--serif); font-size:15px; font-weight:600; margin:6px 0 3px;}
+  .f-item span.f-org{font-size:13px; color:var(--text-dim);}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{padding:70px 0;}
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .proj-card{
+    background:var(--bg-1); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .proj-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .proj-top{display:flex; align-items:center; justify-content:space-between;}
+  .proj-num{font-family:var(--mono); font-size:12px; color:var(--text-dimmer);}
+  .proj-card h3{font-family:var(--serif); font-size:19px; font-weight:600;}
+  .proj-card p{color:var(--text-dim); font-size:14.5px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;}
+  .tag{font-family:var(--mono); font-size:11.5px; color:var(--accent); background:var(--accent-soft); padding:5px 10px; border-radius:6px;}
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .certs{padding:70px 0;}
+  .cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .cert-card{
+    border:1px solid var(--line); border-radius:12px; padding:20px;
+    background:var(--bg-1); display:flex; gap:14px; align-items:flex-start;
+    transition:border-color .2s, transform .2s;
+  }
+  .cert-card:hover{border-color:var(--accent-2); transform:translateY(-2px);}
+  .cert-card .cert-icon{
+    width:36px; height:36px; border-radius:8px; background:var(--accent-2-soft);
+    color:var(--accent-2); display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .cert-card h4{font-family:var(--serif); font-size:15px; font-weight:600; margin-bottom:3px;}
+  .cert-card span{font-size:12.5px; color:var(--text-dimmer); font-family:var(--mono);}
+
+  /* ---------- PROFILE STRIP (langues / soft skills / interests) ---------- */
+  .profile-strip{padding:70px 0;}
+  .ps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .ps-card{border:1px solid var(--line); border-radius:var(--radius); padding:24px; background:var(--bg-1);}
+  .ps-card .g-label{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:16px; display:block;}
+  .lang-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .lang-row:last-child{margin-bottom:0;}
+  .lang-name{font-size:14.5px;}
+  .lang-level{font-family:var(--mono); font-size:11.5px; color:var(--accent); border:1px solid var(--line); padding:3px 9px; border-radius:6px;}
+  .ps-card ul li{color:var(--text-dim); font-size:14px; padding:6px 0; border-bottom:1px dashed var(--line-soft);}
+  .ps-card ul li:last-child{border-bottom:none;}
+  .chip-wrap{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{font-size:12.5px; color:var(--text-dim); border:1px solid var(--line); padding:6px 11px; border-radius:20px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:70px 0 100px;}
+  .contact-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:20px; align-items:stretch;}
+  .contact-panel{
+    background:linear-gradient(165deg,var(--bg-1),var(--bg-2));
+    border:1px solid var(--line); border-radius:var(--radius); padding:32px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .contact-panel h3{font-family:var(--serif); font-size:20px; font-weight:600; margin-bottom:6px;}
+  .contact-panel > p{color:var(--text-dim); font-size:14.5px; margin-bottom:26px;}
+  .c-row{display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line-soft);}
+  .c-row:first-of-type{border-top:none;}
+  .c-row .c-ic{width:34px; height:34px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .c-row a, .c-row span.val{font-size:14px; color:var(--text);}
+  .c-row .c-label{display:block; font-family:var(--mono); font-size:10.5px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.05em;}
+
+  .form-panel{
+    background:var(--bg-1); border:1px solid var(--line); border-radius:var(--radius); padding:32px;
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dimmer);}
+  .field input, .field textarea{
+    background:var(--bg-2); border:1px solid var(--line); border-radius:8px;
+    padding:11px 13px; color:var(--text); font-family:var(--sans); font-size:14px;
+    resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--accent); outline:none;}
+  .form-panel .btn{width:100%; justify-content:center; margin-top:4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line-soft); padding:32px 0;}
+  .foot-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;}
+  .foot-row p{color:var(--text-dimmer); font-size:13px; font-family:var(--mono);}
+  .foot-socials{display:flex; gap:12px;}
+  .foot-socials a{
+    width:36px; height:36px; border:1px solid var(--line); border-radius:9px;
+    display:flex; align-items:center; justify-content:center; color:var(--text-dim);
+    transition:border-color .2s, color .2s;
+  }
+  .foot-socials a:hover{border-color:var(--accent); color:var(--accent);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .card-grid, .proj-grid, .cert-grid, .ps-grid, .f-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .card-grid, .proj-grid, .cert-grid, .ps-grid, .f-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .stat-row{gap:20px;}
+    .hero{padding:56px 0 64px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <span class="mark">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+      </span>
+      OBG<span style="color:var(--text-dimmer)">.sec</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Accueil</a>
+      <a href="#stack">Compétences</a>
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="CV_Onomo_Bidias_Gabriel.pdf" download>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        CV
+      </a>
+      <a class="btn btn-primary btn-sm" href="#contact">Me contacter</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Disponible pour nouvelles missions</span>
+        <h1>Je sécurise vos<br>infrastructures <span class="accent">réseau.</span></h1>
+        <p class="role">Onomo Bidias <b>Gabriel</b> — Ingénieur Cybersécurité & Sécurité Réseaux</p>
+        <p class="desc">Basé à Yaoundé, Cameroun. Je conçois, déploie et supervise des infrastructures réseau d'entreprise sécurisées — pare-feu, VPN, IPS, authentification centralisée — avec une approche DevSecOps et un souci constant de la rigueur.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            Me contacter
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="CV_Onomo_Bidias_Gabriel.pdf" download>
+            Télécharger mon CV
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          </a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>8+</b><span>RÉSEAUX SÉCURISÉS</span></div>
+          <div class="stat"><b>10</b><span>SITES AUDITÉS</span></div>
+          <div class="stat"><b>85%</b><span>COUVERTURE TDD</span></div>
+          <div class="stat"><b>15+</b><span>SITES INTERCONNECTÉS</span></div>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="tb-dot"></span><span class="tb-dot"></span><span class="tb-dot"></span>
+          <span class="tb-title">gabriel@secops: ~/infra-scan</span>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARSENAL TECHNIQUE -->
+  <section class="stack" id="stack">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Fondations techniques</span>
+        <h2>Arsenal <span>technique.</span></h2>
+        <p>Les outils, protocoles et plateformes que je mobilise pour concevoir et défendre chaque infrastructure.</p>
+      </div>
+
+      <div class="stack-group reveal">
+        <span class="g-label">Sécurité réseau</span>
+        <div class="pill-row">
+          <span class="pill">Fortigate</span><span class="pill">IPS / IDS</span><span class="pill">VPN site-à-site</span>
+          <span class="pill">Proxy inverse Nginx</span><span class="pill">DMZ</span><span class="pill">Segmentation VLAN</span>
+          <span class="pill">Pi-hole</span><span class="pill">SIEM (Wazuh, Splunk)</span><span class="pill">Plan de reprise (PRA)</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <span class="g-label">Analyse & supervision</span>
+        <div class="pill-row">
+          <span class="pill">Wireshark</span><span class="pill">Nagios</span><span class="pill">Zabbix</span>
+          <span class="pill">Analyse de trafic</span><span class="pill">Détection d'intrusion</span><span class="pill">Journaux système</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <span class="g-label">Administration réseau & systèmes</span>
+        <div class="pill-row">
+          <span class="pill">LAN / WAN</span><span class="pill">Mikrotik RouterOS</span><span class="pill">Cisco Packet Tracer</span><span class="pill">GNS3</span>
+          <span class="pill">DHCP / DNS</span><span class="pill">Linux (Debian / Ubuntu)</span><span class="pill">Windows Server</span><span class="pill">LDAP / Active Directory</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <span class="g-label">Sécurité applicative & DevSecOps</span>
+        <div class="pill-row">
+          <span class="pill">JWT / OAuth 2.0</span><span class="pill">HTTPS / TLS</span><span class="pill">OWASP</span><span class="pill">Bcrypt</span>
+          <span class="pill">Docker</span><span class="pill">CI/CD</span><span class="pill">Microsoft Azure</span><span class="pill">AWS</span><span class="pill">Kubernetes</span><span class="pill">Terraform</span>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <span class="g-label">Scripting & virtualisation</span>
+        <div class="pill-row">
+          <span class="pill">Python</span><span class="pill">Bash</span><span class="pill">Git / GitHub / GitLab</span>
+          <span class="pill">VMware Workstation</span><span class="pill">Hyper-V</span><span class="pill">VirtualBox</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEYOND -->
+  <section class="beyond">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Approche</span>
+        <h2>Une sécurité <span>bout en bout.</span></h2>
+        <p>De l'audit à la supervision continue, chaque infrastructure est pensée comme un système vivant à défendre dans la durée.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card reveal">
+          <div class="c-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+          <h3>Sécurité & infrastructure réseau</h3>
+          <p>Conception de réseaux IP sécurisés : pare-feu, VPN, IPS, segmentation VLAN, DMZ et proxy inverse.</p>
+        </div>
+        <div class="card reveal">
+          <div class="c-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.5-6.5l-2.8 2.8M9.3 14.7l-2.8 2.8m11-0l-2.8-2.8M9.3 9.3L6.5 6.5"/></svg></div>
+          <h3>Supervision & monitoring</h3>
+          <p>Surveillance continue avec Nagios, Zabbix et Wireshark pour détecter et anticiper les incidents.</p>
+        </div>
+        <div class="card reveal">
+          <div class="c-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M18 10h-1.26A8 8 0 108 21h10a5 5 0 000-10z"/></svg></div>
+          <h3>DevSecOps & cloud</h3>
+          <p>Intégration de la sécurité dans les pipelines CI/CD, conteneurisation Docker et infrastructures Azure/AWS.</p>
+        </div>
+        <div class="card reveal">
+          <div class="c-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <h3>Développement sécurisé</h3>
+          <p>APIs RESTful protégées par JWT/OAuth 2.0, TDD à 85% de couverture et bonnes pratiques OWASP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Parcours</span>
+        <h2>Expérience <span>professionnelle.</span></h2>
+        <p>Une progression du terrain (câblage, audit) vers la conception et la supervision d'infrastructures complètes.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="t-item reveal">
+          <span class="t-date">05/2023 — PRÉSENT</span>
+          <h3>Ingénieur réseau & sécurité / Développeur</h3>
+          <p class="t-org">Freelance — Temps partiel</p>
+          <ul>
+            <li>Conception et déploiement de 7+ réseaux IP sécurisés avec VPN, IPS, pare-feu et proxy inverse.</li>
+            <li>Mise en place d'authentification centralisée et de serveurs de messagerie sécurisés.</li>
+            <li>Administration et supervision des infrastructures réseau avec Nagios et Zabbix.</li>
+            <li>Implémentation de mécanismes de sécurité applicative (JWT/OAuth 2.0) dans 5+ solutions logicielles.</li>
+          </ul>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-date">07/2024 — 09/2024</span>
+          <h3>Technicien en maintenance informatique et réseau</h3>
+          <p class="t-org">CAMTEL-CESIR IP/INTERNET — Stage académique</p>
+          <ul>
+            <li>Contribution à l'audit de sécurité réseau sur 10 sites : analyse des vulnérabilités, contrôle des accès.</li>
+            <li>Surveillance et maintenance des équipements actifs (routeurs, switches, pare-feu).</li>
+            <li>Déploiement et maintenance des réseaux IP/Ethernet (25+ câbles RJ45).</li>
+            <li>Participation à la gestion du parc informatique : inventaire, détection d'équipements non conformes.</li>
+          </ul>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-date">10/2025 — 07/2026</span>
+          <h3>Développeur Full Stack — orientation backend et sécurité</h3>
+          <p class="t-org">Nolate SARL — Stage professionnel</p>
+          <ul>
+            <li>Mise en œuvre du TDD avec couverture de code à 85%, incluant des tests de sécurité.</li>
+            <li>Développement d'API RESTful sécurisées (authentification, autorisation, chiffrement des données).</li>
+            <li>Sécurisation des environnements cloud (Azure) et optimisation des coûts de 20%.</li>
+            <li>Participation aux décisions d'architecture technique et formation des parties prenantes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="formation reveal">
+        <span class="g-label">Formation</span>
+        <div class="f-grid">
+          <div class="f-item">
+            <span class="f-date">10/2022 — 07/2025</span>
+            <h4>Licence — Ingénierie des télécoms, informatique et réseaux</h4>
+            <span class="f-org">SUP'PTIC</span>
+          </div>
+          <div class="f-item">
+            <span class="f-date">05/2026 — 07/2026</span>
+            <h4>Certificat professionnel en support informatique</h4>
+            <span class="f-org">Coursera — Google Career</span>
+          </div>
+          <div class="f-item">
+            <span class="f-date">09/2021 — 07/2022</span>
+            <h4>Baccalauréat C</h4>
+            <span class="f-org">Complexe scolaire adventiste d'Odza</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projets">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Réalisations</span>
+        <h2>Projets <span>marquants.</span></h2>
+        <p>Une sélection d'infrastructures que j'ai conçues, sécurisées ou auditées.</p>
+      </div>
+      <div class="proj-grid">
+        <div class="proj-card reveal">
+          <div class="proj-top"><span class="proj-num">01</span></div>
+          <h3>Déploiement de 7+ réseaux IP d'entreprise sécurisés</h3>
+          <p>Authentification centralisée (LDAP), serveur de messagerie, proxy inverse Nginx, IPS, VPN site-à-site et pare-feu périmétrique.</p>
+          <div class="tag-row"><span class="tag">VPN</span><span class="tag">LDAP</span><span class="tag">Nginx</span><span class="tag">IPS</span></div>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-top"><span class="proj-num">02</span></div>
+          <h3>Audit de sécurité réseau — CAMTEL Zone Mfoundi</h3>
+          <p>Analyse de vulnérabilités, contrôle des accès et recommandations sur 10+ agences.</p>
+          <div class="tag-row"><span class="tag">Audit</span><span class="tag">Vulnérabilités</span><span class="tag">10+ sites</span></div>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-top"><span class="proj-num">03</span></div>
+          <h3>Système national de gestion des données transfusionnelles</h3>
+          <p>PADOC-CNTS — infrastructure sécurisée interconnectant 15+ banques de sang : contrôle d'accès, chiffrement, haute disponibilité.</p>
+          <div class="tag-row"><span class="tag">Haute dispo.</span><span class="tag">Chiffrement</span><span class="tag">15+ sites</span></div>
+        </div>
+        <div class="proj-card reveal">
+          <div class="proj-top"><span class="proj-num">04</span></div>
+          <h3>Supervision & monitoring des infrastructures réseau</h3>
+          <p>Déploiement de Nagios, Zabbix et Pi-hole pour la surveillance continue et le filtrage DNS.</p>
+          <div class="tag-row"><span class="tag">Nagios</span><span class="tag">Zabbix</span><span class="tag">Pi-hole</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certs" id="certifications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Validation</span>
+        <h2>Mes <span>certifications.</span></h2>
+        <p>Formation continue et validation des compétences à travers des certifications reconnues.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+          <div><h4>Cisco Cybersecurity</h4><span>Cisco Netacad</span></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div><h4>Google IT Support Professional</h4><span>Coursera</span></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 108 21h10a5 5 0 000-10z"/></svg></div>
+          <div><h4>Microsoft Azure Fundamentals</h4><span>En cours</span></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+          <div><h4>Fortinet NSE</h4><span>En cours</span></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <div><h4>API Learning Path</h4><span>Postman Academy</span></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div><h4>Cisco JavaScript Essentials</h4><span>Cisco Netacad</span></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.5-6.5l-2.8 2.8M9.3 14.7l-2.8 2.8m11-0l-2.8-2.8M9.3 9.3L6.5 6.5"/></svg></div>
+          <div><h4>GEN-002-en</h4><span>DHIS2 Academy</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE STRIP -->
+  <section class="profile-strip">
+    <div class="wrap ps-grid">
+      <div class="ps-card reveal">
+        <span class="g-label">Langues</span>
+        <div class="lang-row"><span class="lang-name">Français</span><span class="lang-level">NATIF</span></div>
+        <div class="lang-row"><span class="lang-name">Anglais</span><span class="lang-level">B1</span></div>
+      </div>
+      <div class="ps-card reveal">
+        <span class="g-label">Soft skills</span>
+        <ul>
+          <li>Rigueur & attention aux détails</li>
+          <li>Veille technologique active</li>
+          <li>Résolution de problèmes complexes</li>
+          <li>Travail sous pression & confidentialité</li>
+        </ul>
+      </div>
+      <div class="ps-card reveal">
+        <span class="g-label">Centres d'intérêt</span>
+        <div class="chip-wrap">
+          <span class="chip">Cybersécurité offensive/défensive</span>
+          <span class="chip">CTF</span>
+          <span class="chip">Réseaux</span>
+          <span class="chip">IoT</span>
+          <span class="chip">Intelligence artificielle</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Contact</span>
+        <h2>Travaillons <span>ensemble.</span></h2>
+        <p>Un projet réseau à sécuriser ou une équipe à renforcer ? Je suis toujours partant pour discuter de nouvelles missions.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel reveal">
+          <div>
+            <h3>Informations de contact</h3>
+            <p>Basé à Yaoundé, Cameroun — disponible à distance ou sur site.</p>
+            <div class="c-row">
+              <span class="c-ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span>
+              <div><span class="c-label">Email</span><a href="mailto:onomobidiasgabriel@gmail.com">onomobidiasgabriel@gmail.com</a></div>
+            </div>
+            <div class="c-row">
+              <span class="c-ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.35 1.78.68 2.61a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.47-1.27a2 2 0 012.11-.45c.83.33 1.71.56 2.61.68A2 2 0 0122 16.92z"/></svg></span>
+              <div><span class="c-label">Téléphone</span><span class="val">+237 622 598 092</span></div>
+            </div>
+            <div class="c-row">
+              <span class="c-ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><span class="c-label">Localisation</span><span class="val">Yaoundé, Cameroun</span></div>
+            </div>
+            <div class="c-row">
+              <span class="c-ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+              <div><span class="c-label">LinkedIn</span><a href="https://www.linkedin.com/in/onomo-bidias-gabriel" target="_blank" rel="noopener">onomo-bidias-gabriel</a></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-panel reveal" onsubmit="event.preventDefault(); this.reset(); document.getElementById('sentMsg').style.display='block';">
+          <div class="form-row">
+            <div class="field"><label>Nom</label><input type="text" placeholder="Votre nom" required></div>
+            <div class="field"><label>Email</label><input type="email" placeholder="vous@exemple.com" required></div>
+          </div>
+          <div class="field full" style="margin-bottom:14px;"><label>Sujet</label><input type="text" placeholder="Objet de votre message"></div>
+          <div class="field full" style="margin-bottom:14px;"><label>Message</label><textarea rows="5" placeholder="Décrivez votre projet ou votre besoin..." required></textarea></div>
+          <button class="btn btn-primary" type="submit">
+            Envoyer le message
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <p id="sentMsg" style="display:none; margin-top:12px; font-size:13px; color:var(--accent); font-family:var(--mono);">✓ Message prêt — connectez ce formulaire à votre messagerie pour l'envoyer réellement.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>© 2026 Onomo Bidias Gabriel — Ingénieur Cybersécurité & Sécurité Réseaux.</p>
+    <div class="foot-socials">
+      <a href="mailto:onomobidiasgabriel@gmail.com" aria-label="Email"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+      <a href="https://www.linkedin.com/in/onomo-bidias-gabriel" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Terminal typing sequence
+  const lines = [
+    {t:'<span class="prompt">$</span> whoami', cls:''},
+    {t:'&gt; onomo_bidias_gabriel — ingenieur_cybersecurite', cls:'muted'},
+    {t:'', cls:''},
+    {t:'<span class="prompt">$</span> scan --target infrastructure --deep', cls:''},
+    {t:'[OK] Pare-feu Fortigate ................ actif', cls:'ok'},
+    {t:'[OK] VPN site-à-site .................... actif', cls:'ok'},
+    {t:'[OK] IPS / IDS ........................... actif', cls:'ok'},
+    {t:'[OK] Authentification LDAP .............. actif', cls:'ok'},
+    {t:'[OK] Proxy inverse Nginx ................. actif', cls:'ok'},
+    {t:'[OK] Supervision Nagios / Zabbix ......... actif', cls:'ok'},
+    {t:'', cls:''},
+    {t:'<span class="prompt">$</span> status --summary', cls:''},
+    {t:'&gt; 8+ réseaux sécurisés · 10 sites audités', cls:'muted'},
+    {t:'&gt; 0 incident critique non résolu', cls:'muted'},
+  ];
+
+  const body = document.getElementById('terminalBody');
+  let delay = 200;
+  lines.forEach((line, i) => {
+    const el = document.createElement('div');
+    el.className = 'ln ' + line.cls;
+    el.innerHTML = line.t || '&nbsp;';
+    body.appendChild(el);
+    setTimeout(() => { el.style.transition = 'opacity .3s ease'; el.style.opacity = 1; }, delay);
+    delay += line.t ? 260 : 120;
+  });
+  setTimeout(() => {
+    const c = document.createElement('span');
+    c.className = 'cursor';
+    body.appendChild(c);
+  }, delay);
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
